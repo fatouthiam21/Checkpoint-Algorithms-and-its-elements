@@ -1,0 +1,35 @@
+ALGORITHM compte
+VAR
+    // declaration des variables
+    l : INTEGER := 0; 
+    m : INTEGER := 0; 
+    v : INTEGER := 0; 
+    c : CHAR;
+BEGIN
+    Read(Veillez entrer une phrase se terminant avec un point.);
+    Write(c);
+    // comptage des caractères de la pharse se terminant par point
+    WHILE (c <> '.') DO
+        l := l + 1;
+        // comptage des mots
+        IF (c == ' ') THEN
+            m := m + 1;
+        END_IF
+        // comptage des voyelles
+        IF (c == 'a' OR c == 'e' OR c == 'y' OR c == 'u' OR c == 'i' OR c == 'o' OR c == 'A' OR c == 'E' OR c == 'Y' OR c == 'U' OR c == 'I' OR c == 'O') THEN
+            v := v + 1;
+        END_IF
+        // Lecture du caractère suivant 
+        Read(c);
+    END_WHILE
+    // Le dernier mot doit être compté, sauf si la phrase était vide ou juste un point 
+    IF (l > 0) THEN
+      m := m + 1;
+    END_IF;
+    // pour compter le  caractère point
+    l := l + 1;
+    // Affichage des résulstats
+    Write("Dans cette phrase on a", l, "caractères.");
+    Write("Dans cette phrase on a", m, "mots dans la phrase.");
+    Write("Dans cette phrase on a", v, "voyelles dans la phrase.");  
+END
